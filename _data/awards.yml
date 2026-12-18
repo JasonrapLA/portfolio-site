@@ -79,6 +79,17 @@ groups:
       - { level: "Bronze", category: "Clio Health — Digital / Mobile" }
       - { level: "Bronze", category: "Innovation" }
       - { level: "Bronze", category: "Branded Content" }
+  - show: "Clio Sports"
+    items:
+      - { level: "Gold", category: "Social Media — Use of Athlete/Talent/Influencer" }
+      - { level: "Gold", category: "Brand Entertainment — Film (Scripted)" }
+      - { level: "Gold", category: "Fan Engagement — Use of Athlete/Talent/Influencer" }
+      - { level: "Gold", category: "Fan Engagement — Film" }
+      - { level: "Gold", category: "Fan Engagement — Brand Entertainment/Content" }
+      - { level: "Gold", category: "Film — Commercial Brand (Long Form)" }
+      - { level: "Gold", category: "Film Craft — Copywriting" }
+      - { level: "Gold", category: "Film Craft — Cinematography" }
+      - { level: "Silver", category: "Film Craft — Music" }
   - show: "Effie"
     items:
       - { level: "Gold" }
