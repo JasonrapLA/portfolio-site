@@ -7,8 +7,8 @@
   --panel: #EEEEE9;
   --accent: #2340FF;
   --foot-line: #3A3A37;
-  --sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
   color-scheme: light;
 }
 
@@ -258,3 +258,17 @@ a.row:hover .muted, a.row:focus-visible .muted { color: inherit; opacity: .75; }
 a.row svg { transition: transform .3s ease; }
 a.row:hover svg { transform: translate(2px, -2px); }
 @media (prefers-reduced-motion: reduce) { a.row, a.row::before, a.row svg { transition: none; } }
+
+/* ---------- Type: Instrument Serif headlines over Geist ---------- */
+:root { --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif; }
+:is(.hero-title, .h2, .tile-title, .contact-title, .case-title, .next-title, .stat-value, .award-group-head h2, .story-block h2, .hold-title) {
+  font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em;
+}
+.hero-title { font-size: clamp(52px, 8.6vw, 132px); line-height: 0.95; }
+:is(.hero-title, .contact-title, .hold-title) .accent { font-style: italic; }
+.h2 { font-size: clamp(40px, 5vw, 68px); }
+.tile-title { font-size: 36px; line-height: 1.05; }
+.contact-title { font-size: clamp(52px, 8vw, 120px); }
+.stat-value { font-size: 48px; }
+.stat-value.big { font-size: 76px; }
+.brand { letter-spacing: -0.02em; }
