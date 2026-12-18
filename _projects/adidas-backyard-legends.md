@@ -13,6 +13,8 @@ video: ""
 videos:
   - title: "Film"
     url: "https://www.youtube.com/watch?v=mJJY53qhJe0"
+  - title: "Trailer"
+    url: "https://www.youtube.com/watch?v=6LoowhKGXZQ"
 role: "Group Creative Director / Writer"
 partner: ""
 disciplines: "Film, social, integrated"
