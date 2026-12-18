@@ -27,4 +27,6 @@ stats:
     label: "Cannes shortlists"
 gallery: []
 press: []
+loop: "/loops/cox-project-convey.mp4"
+loop_start: "1:24"
 ---
