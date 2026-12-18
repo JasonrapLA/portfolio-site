@@ -251,8 +251,6 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- More work: rollover color ---------- */
 a.row { position: relative; isolation: isolate; padding-left: 0; padding-right: 0; transition: color .3s ease, padding .3s ease; }
-.rows > :nth-child(odd) { --row: #CFE6C4; --row-ink: #111110; }
-.rows > :nth-child(even) { --row: #F1E6CC; --row-ink: #111110; }
 a.row::before { content: ""; position: absolute; inset: -1px 0 0 0; z-index: -1; background: var(--row, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .38s cubic-bezier(.65,0,.35,1); }
 a.row:hover, a.row:focus-visible { opacity: 1; color: var(--row-ink, #fff); padding-left: 20px; padding-right: 20px; }
 a.row:hover::before, a.row:focus-visible::before { transform: scaleX(1); }
