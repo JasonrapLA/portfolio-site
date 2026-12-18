@@ -272,3 +272,6 @@ a.row:hover svg { transform: translate(2px, -2px); }
 .stat-value { font-size: 48px; }
 .stat-value.big { font-size: 76px; }
 .brand { letter-spacing: -0.02em; }
+
+/* ---------- Hairline between the intro and the work ---------- */
+.hairline { margin: 0; border: 0; border-top: 1px solid var(--line); }
