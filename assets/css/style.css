@@ -251,14 +251,8 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- More work: rollover color ---------- */
 a.row { position: relative; isolation: isolate; padding-left: 0; padding-right: 0; transition: color .3s ease, padding .3s ease; }
-.rows > :nth-child(8n+1) { --row: #2340FF; }
-.rows > :nth-child(8n+2) { --row: #FF5A36; }
-.rows > :nth-child(8n+3) { --row: #C8F25A; --row-ink: #111110; }
-.rows > :nth-child(8n+4) { --row: #7B5CFF; }
-.rows > :nth-child(8n+5) { --row: #FF4F9A; }
-.rows > :nth-child(8n+6) { --row: #0FA990; }
-.rows > :nth-child(8n+7) { --row: #FFC233; --row-ink: #111110; }
-.rows > :nth-child(8n+8) { --row: #111110; }
+.rows > :nth-child(odd) { --row: #CFE6C4; --row-ink: #111110; }
+.rows > :nth-child(even) { --row: #F1E6CC; --row-ink: #111110; }
 a.row::before { content: ""; position: absolute; inset: -1px 0 0 0; z-index: -1; background: var(--row, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .38s cubic-bezier(.65,0,.35,1); }
 a.row:hover, a.row:focus-visible { opacity: 1; color: var(--row-ink, #fff); padding-left: 20px; padding-right: 20px; }
 a.row:hover::before, a.row:focus-visible::before { transform: scaleX(1); }
