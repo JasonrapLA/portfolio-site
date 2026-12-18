@@ -2,7 +2,6 @@
 title: "Marble Maze"
 client: "Nissan Rogue"
 agency: "TBWA\\Chiat\\Day"
-year: "2008"
 featured: false
 order: 19
 award_line: "Bronze Effie · Mixx Best in Show"

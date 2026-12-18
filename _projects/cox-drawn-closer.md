@@ -2,7 +2,6 @@
 title: "Drawn Closer"
 client: "Cox"
 agency: "180LA"
-year: "2021"
 featured: true
 order: 3
 award_line: "Cannes Gold, Silver & Bronze · Ad Age Craft of the Year"

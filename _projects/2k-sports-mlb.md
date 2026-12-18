@@ -2,7 +2,6 @@
 title: "MLB 2K"
 client: "2K Sports"
 agency: "Ground Zero"
-year: "2010"
 featured: false
 order: 22
 summary: "2K went to great lengths to make its baseball game real, so Cy Young winner and All-Star pitcher Tim Lincecum taught his digital double to play like him. Because a good video game is all in the details."

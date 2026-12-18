@@ -2,7 +2,6 @@
 title: "Powerball"
 client: "California Lottery"
 agency: "David&Goliath"
-year: "2013"
 featured: false
 order: 20
 award_line: "Effie winner"

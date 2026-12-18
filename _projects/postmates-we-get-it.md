@@ -2,7 +2,6 @@
 title: "We Get It — NYC & LA"
 client: "Postmates"
 agency: "180LA"
-year: ""
 featured: true
 order: 6
 award_line: "+10% app use"

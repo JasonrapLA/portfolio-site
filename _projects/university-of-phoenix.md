@@ -2,7 +2,6 @@
 title: "Change the System & Find Your Wings"
 client: "University of Phoenix"
 agency: ""
-year: ""
 featured: false
 order: 21
 summary: "When higher education was failing working adults, Dr. John Sperling changed the system and built the first university designed specifically for working adult students. Two campaigns for University of Phoenix: Change the System and Find Your Wings."

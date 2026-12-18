@@ -2,7 +2,6 @@
 title: "GrandStories"
 client: "Cox"
 agency: "180LA"
-year: "2019"
 featured: false
 order: 8
 summary: "Loneliness hits seniors hard. Cox taught grandparents to use social media so they could connect with their grandkids right from their phones, and helped thousands of them do it."

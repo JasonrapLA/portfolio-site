@@ -2,7 +2,6 @@
 title: "Backyard Legends"
 client: "adidas"
 agency: "LOLA"
-year: ""
 featured: true
 order: 1
 award_line: "Emmy-nominated · 8× Clio Sports Gold"

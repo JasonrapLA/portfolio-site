@@ -2,7 +2,6 @@
 title: "One Call a Day"
 client: "Cox"
 agency: "180LA"
-year: "2020"
 featured: true
 order: 7
 award_line: ""

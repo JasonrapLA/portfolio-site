@@ -2,7 +2,6 @@
 title: "Boost Your Voice"
 client: "Boost Mobile"
 agency: "180LA"
-year: "2016"
 featured: true
 order: 2
 award_line: "2× Cannes Grand Prix · Titanium"

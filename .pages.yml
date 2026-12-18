@@ -20,7 +20,6 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: client, label: Client, type: string, required: true }
       - { name: agency, label: Agency, type: string }
-      - { name: year, label: Year, type: string }
       - name: featured
         label: Featured on homepage
         type: boolean

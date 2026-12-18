@@ -2,7 +2,6 @@
 title: "That Orgain Feeling & Real Nutrition for Real Life"
 client: "Orgain"
 agency: "180LA"
-year: ""
 featured: false
 order: 13
 summary: "Orgain's first-ever national brand campaign, That Orgain Feeling, set to Nina Simone's \"Feeling Good\" and directed by The Malloy Brothers. Then Real Nutrition for Real Life, which celebrates the less-than-ideal moments and the clean nutrition that keeps you going through them."

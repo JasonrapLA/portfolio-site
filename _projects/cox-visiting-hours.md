@@ -2,7 +2,6 @@
 title: "Visiting Hours"
 client: "Cox"
 agency: "180LA"
-year: ""
 featured: true
 order: 8
 award_line: ""

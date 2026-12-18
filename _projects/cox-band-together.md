@@ -2,7 +2,6 @@
 title: "Band Together"
 client: "Cox"
 agency: "180LA"
-year: "2021"
 featured: false
 order: 7
 award_line: ""

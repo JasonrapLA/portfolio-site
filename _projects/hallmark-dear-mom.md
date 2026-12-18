@@ -2,7 +2,6 @@
 title: "Dear Mom"
 client: "Hallmark"
 agency: "180LA"
-year: ""
 featured: true
 order: 5
 award_line: "Mother’s Day"

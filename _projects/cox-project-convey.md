@@ -2,7 +2,6 @@
 title: "Project Convey"
 client: "Cox"
 agency: "180LA"
-year: "2022"
 featured: true
 order: 4
 award_line: "Cannes Gold · Webby winner · Clio Health"

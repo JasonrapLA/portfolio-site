@@ -20,7 +20,7 @@ layout: default
 </div>
 
 <section class="wrap case-hero">
-  <p class="eyebrow mono">{{ p.client }}{% if p.agency and p.agency != "" %} · {{ p.agency }}{% endif %}{% if p.year and p.year != "" %} · {{ p.year }}{% endif %}</p>
+  <p class="eyebrow mono">{{ p.client }}{% if p.agency and p.agency != "" %} · {{ p.agency }}{% endif %}</p>
   <h1 class="case-title">{{ p.title }}</h1>
   {% if p.summary and p.summary != "" %}<p class="case-lede muted">{{ p.summary }}</p>{% endif %}
 </section>
