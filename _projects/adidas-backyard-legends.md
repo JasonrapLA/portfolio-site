@@ -7,7 +7,7 @@ featured: true
 order: 1
 award_line: "Emmy-nominated"
 summary: "The World Cup film at the heart of what adidas called the most successful campaign in the brand’s history."
-hero: ""
+hero: "https://i.ytimg.com/vi/mJJY53qhJe0/maxresdefault.jpg"
 hero_color: "#101820"
 video: ""
 videos:
