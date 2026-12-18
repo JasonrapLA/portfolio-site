@@ -8,7 +8,11 @@ order: 8
 summary: "Loneliness hits seniors hard. Cox taught grandparents to use social media so they could connect with their grandkids right from their phones, and helped thousands of them do it."
 hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/b8f90a1f-6be1-46dd-b45f-7527ec746a25/Screen%2BShot%2B2020-12-02%2Bat%2B9.53.02%2BAM.png"
 hero_color: "#4A5A6A"
-videos: []
+videos:
+  - title: "GrandStories"
+    url: "https://www.youtube.com/watch?v=_DD8Nw0jvag"
+  - title: "Young's Story"
+    url: "https://vimeo.com/359113856"
 role: "Group Creative Director"
 partner: "Mike Bokman"
 disciplines: "Program, film, social"
