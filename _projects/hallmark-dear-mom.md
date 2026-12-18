@@ -7,7 +7,7 @@ featured: true
 order: 5
 award_line: "Mother’s Day"
 summary: "A mother-daughter story told through the eyes of a daughter with Down syndrome, made with the Down Syndrome Guild of Greater Kansas City."
-hero: "https://i.vimeocdn.com/video/993829492-aa0d57f7f85a62306a2077a34abd96899d8f9cdedf36386bf5aa6fee7e7bb193-d_2400?region=us"
+hero: "/images/dear-mom.jpg"
 hero_color: "#D8C3C9"
 video: ""
 videos:
