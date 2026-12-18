@@ -7,9 +7,12 @@ featured: true
 order: 4
 award_line: "Webby winner · Clio Health"
 summary: "A video-chat prototype that helps people on the autism spectrum make more meaningful connections."
-hero: ""
+hero: "https://i.ytimg.com/vi/xJ-vb8ml7Lw/maxresdefault.jpg"
 hero_color: "#1E3A5F"
 video: ""
+videos:
+  - title: "Case study"
+    url: "https://www.youtube.com/watch?v=xJ-vb8ml7Lw"
 role: "Group Creative Director"
 partner: "Mike Bokman"
 disciplines: "Product, technology, film"
