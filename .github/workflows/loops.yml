@@ -1,0 +1,45 @@
+name: Make tile loops
+
+on:
+  push:
+    branches: [main]
+    paths: ["_projects/**"]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Remake every loop"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: tile-loops
+  cancel-in-progress: false
+
+jobs:
+  loops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet yt-dlp numpy pyyaml
+      - name: Make loops
+        run: python scripts/make_loops.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+      - name: Save new loops
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add loops _projects
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git -c user.name="tile-loops bot" -c user.email="actions@users.noreply.github.com" commit -m "Update tile loops"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true

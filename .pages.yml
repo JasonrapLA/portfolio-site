@@ -34,7 +34,9 @@ content:
         type: text
         description: "One or two sentences. Projects without a summary show as a plain, unlinked line in More work."
       - { name: hero, label: Hero image, type: image }
-      - { name: loop, label: Tile loop (short silent MP4), type: file, description: "3–6 second clip, no sound, under ~3 MB. Plays on hover, or as you scroll on phones." }
+      - { name: loop_start, label: Tile loop start time, type: string, description: "Where the homepage loop starts in the film, e.g. 0:42. Leave empty to let it pick a moment automatically." }
+      - { name: loop_video, label: Tile loop film number, type: number, description: "Which film to take the loop from (1 = the first). Defaults to 1." }
+      - { name: loop, label: Tile loop file (made automatically), type: file, description: "Filled in automatically from the film. Only upload your own if you want to override it." }
       - { name: hero_color, label: Placeholder color, type: string, description: "Hex color shown when there is no hero image, e.g. #1E3A5F." }
       - name: videos
         label: Films
