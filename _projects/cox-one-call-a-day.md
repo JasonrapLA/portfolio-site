@@ -10,7 +10,9 @@ summary: "Stay-at-home orders left seniors more isolated than ever. Cox paired i
 hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/1606931623974-SSOCL3W4EMLYTKN3BEVJ/Screen+Shot+2020-12-02+at+9.51.38+AM.png"
 hero_color: "#3B4A5A"
 video: ""
-videos: []
+videos:
+  - title: "Film"
+    url: "https://vimeo.com/477223870"
 role: "Group Creative Director"
 partner: "Mike Bokman"
 disciplines: "Program, film"
