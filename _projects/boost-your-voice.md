@@ -6,7 +6,7 @@ featured: true
 order: 2
 award_line: "2× Cannes Grand Prix · Titanium"
 summary: "Fewer polling places meant hours-long lines for lower-income and minority voters. Boost stores were already in those neighborhoods, so we turned them into polling places."
-hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/85aba49e-5da5-48c5-8809-d2a76976cf77/BYV.jpg"
+hero: "/images/boost-your-voice.jpg"
 hero_color: "#F2E000"
 video: ""
 videos:
