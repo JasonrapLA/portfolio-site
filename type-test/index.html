@@ -1,0 +1,56 @@
+---
+layout: default
+permalink: /type-test/
+noindex: true
+---
+{%- comment -%}
+  Font test page. Not linked from anywhere. Switch fonts with the bar at the bottom.
+  A = current (Space Grotesk), B = Instrument Serif headlines + Geist, C = Geist throughout.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+  /* ---- B: serif headlines, Geist for everything else ---- */
+  html.ff-b { --sans: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; }
+  html.ff-b :is(.hero-title, .h2, .tile-title, .contact-title, .case-title, .next-title, .stat-value, .award-group-head h2, .story-block h2) {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.015em;
+  }
+  html.ff-b .hero-title { font-size: clamp(52px, 8.6vw, 132px); line-height: 0.95; }
+  html.ff-b .hero-title .accent, html.ff-b .contact-title .accent { font-style: italic; }
+  html.ff-b .h2 { font-size: clamp(40px, 5vw, 68px); }
+  html.ff-b .tile-title { font-size: 36px; line-height: 1.05; }
+  html.ff-b .contact-title { font-size: clamp(52px, 8vw, 120px); }
+  html.ff-b .stat-value { font-size: 48px; }
+  html.ff-b .stat-value.big { font-size: 76px; }
+  html.ff-b .brand { letter-spacing: -0.02em; }
+
+  /* ---- C: Geist throughout ---- */
+  html.ff-c { --sans: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; }
+  html.ff-c :is(.hero-title, .h2, .contact-title, .case-title) { letter-spacing: -0.045em; }
+  html.ff-c .tile-title { letter-spacing: -0.03em; }
+
+  /* ---- switcher ---- */
+  .ff-switch { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #111110; box-shadow: 0 12px 40px -12px rgba(0,0,0,.5); font: 500 13px/1 'IBM Plex Mono', ui-monospace, monospace; }
+  .ff-switch button { all: unset; cursor: pointer; padding: 10px 16px; border-radius: 999px; color: #bdbdb6; white-space: nowrap; }
+  .ff-switch button[aria-pressed="true"] { background: #F7F7F4; color: #111110; }
+  @media (max-width: 640px) { .ff-switch { font-size: 11px; } .ff-switch button { padding: 9px 10px; } }
+</style>
+
+{% include home.html %}
+
+<div class="ff-switch" role="group" aria-label="Font option">
+  <button type="button" data-ff="a">A · Current</button>
+  <button type="button" data-ff="b">B · Serif + Geist</button>
+  <button type="button" data-ff="c">C · Geist</button>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('.ff-switch button');
+  function set(k) {
+    root.classList.remove('ff-a', 'ff-b', 'ff-c'); root.classList.add('ff-' + k);
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ff === k ? 'true' : 'false'); });
+    history.replaceState(null, '', '#' + k);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.ff); }); });
+  var start = (location.hash || '').slice(1); set(/^[abc]$/.test(start) ? start : 'b');
+})();
+</script>
