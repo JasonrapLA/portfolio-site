@@ -1,7 +1,10 @@
 title: "Jason Rappaport — Group Creative Director / Writer"
 description: "Group Creative Director and writer in Los Angeles. Cannes Grand Prix, Titanium Lion, D&AD White Pencil, Grand Clio."
-url: "https://www.jasonrappaportfolio.com"
-baseurl: ""
+# PREVIEW MODE: served at jasonrapla.github.io/portfolio-site while the domain stays on Squarespace.
+# To launch on the domain: url -> "https://www.jasonrappaportfolio.com", baseurl -> "", noindex -> false, and restore the CNAME file.
+url: "https://jasonrapla.github.io"
+baseurl: "/portfolio-site"
+noindex: true
 
 collections:
   projects:
