@@ -29,12 +29,12 @@ layout: default
   {% if p.videos and p.videos.size > 0 %}
     {% for v in p.videos %}
       {% assign cap = '' %}{% if p.videos.size > 1 %}{% assign cap = v.title %}{% endif %}
-      {% if forloop.first %}{% include video.html url=v.url title=v.title caption=cap vt=p.slug poster=p.hero %}{% else %}{% include video.html url=v.url title=v.title caption=cap %}{% endif %}
+      {% if forloop.first %}{% include video.html url=v.url title=v.title caption=cap poster=p.hero %}{% else %}{% include video.html url=v.url title=v.title caption=cap %}{% endif %}
     {% endfor %}
   {% elsif p.video and p.video != "" %}
-    {% include video.html url=p.video title=p.title vt=p.slug poster=p.hero %}
+    {% include video.html url=p.video title=p.title poster=p.hero %}
   {% else %}
-  {% include media.html src=p.hero alt=p.title color=p.hero_color label=p.title ratio='video' vt=p.slug %}
+  {% include media.html src=p.hero alt=p.title color=p.hero_color label=p.title ratio='video' %}
   {% endif %}
 </section>
 

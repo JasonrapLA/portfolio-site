@@ -258,15 +258,3 @@ a.row:hover .muted, a.row:focus-visible .muted { color: inherit; opacity: .75; }
 a.row svg { transition: transform .3s ease; }
 a.row:hover svg { transform: translate(2px, -2px); }
 @media (prefers-reduced-motion: reduce) { a.row, a.row::before, a.row svg { transition: none; } }
-
-/* ---------- Page transitions (tile image morphs into the project page) ---------- */
-@view-transition { navigation: auto; }
-.site-header { view-transition-name: site-header; }
-::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
-::view-transition-old(root) { animation: .3s ease both vt-fade-out; }
-::view-transition-new(root) { animation: .45s ease .12s both vt-rise-in; }
-@keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-rise-in { from { opacity: 0; transform: translateY(16px); } }
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
