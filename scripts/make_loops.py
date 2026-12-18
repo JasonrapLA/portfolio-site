@@ -8,7 +8,7 @@ matter gets `loop:` and `loop_key:`; a project whose key is unchanged is skipped
 
 Usage: python scripts/make_loops.py [--force] [--only SLUG] [--local SLUG=path.mp4]
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
 import numpy as np
 import yaml
 
@@ -60,27 +60,49 @@ def duration(path):
     return float(out.stdout.strip())
 
 
+def vimeo_download(url, dest_dir):
+    """Official route: the Vimeo API returns file links for videos on the token owner's account."""
+    token = os.environ.get("VIMEO_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("Vimeo needs a VIMEO_TOKEN secret (see README)")
+    vid = re.search(r"vimeo\.com/(?:video/)?(\d+)", url).group(1)
+    req = urllib.request.Request(f"https://api.vimeo.com/videos/{vid}?fields=download,files,name",
+                                 headers={"Authorization": f"bearer {token}",
+                                          "Accept": "application/vnd.vimeo.*+json;version=3.4"})
+    try:
+        meta = json.load(urllib.request.urlopen(req, timeout=60))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Vimeo API said {e.code} for video {vid}")
+    opts = [f for f in (meta.get("download") or []) + (meta.get("files") or [])
+            if f.get("link") and (f.get("height") or 0) > 0 and "mp4" in (f.get("type") or "video/mp4")]
+    if not opts:
+        raise RuntimeError(f"no downloadable files for video {vid}: not on your Vimeo account, or your plan doesn't include file access")
+    fit = [f for f in opts if f["height"] <= 1080]
+    best = max(fit, key=lambda f: f["height"]) if fit else min(opts, key=lambda f: f["height"])
+    dest = os.path.join(dest_dir, "src.mp4")
+    with urllib.request.urlopen(best["link"], timeout=600) as r, open(dest, "wb") as f:
+        while True:
+            chunk = r.read(1 << 20)
+            if not chunk:
+                break
+            f.write(chunk)
+    return dest
+
+
 def download(url, dest_dir):
-    out = os.path.join(dest_dir, "src.%(ext)s")
     if "vimeo.com" in url:
-        variants = [["--extractor-args", "vimeo:client=android"], ["--extractor-args", "vimeo:client=ios"],
-                    ["--extractor-args", "vimeo:client=macos"], []]
-    else:
-        variants = [["--extractor-args", "youtube:player_client=tv,web_safari"],
-                    ["--extractor-args", "youtube:player_client=ios,mweb"], []]
-    errors = []
-    for extra in variants:
-        for f in os.listdir(dest_dir):
-            os.remove(os.path.join(dest_dir, f))
-        r = subprocess.run(["yt-dlp", "--no-playlist", "--no-progress", *extra,
-                            "-f", "bv*[height<=720]/b[height<=720]/bv*/b",
-                            "-o", out, url], capture_output=True, text=True)
-        files = [f for f in os.listdir(dest_dir) if f.startswith("src.") and not f.endswith(".part")]
-        if r.returncode == 0 and files:
-            return os.path.join(dest_dir, files[0])
-        err = [l for l in (r.stderr or "").splitlines() if "ERROR" in l] or (r.stderr or "").splitlines()[-2:]
-        errors.append(" ".join(extra[1:] or ["default"]) + ": " + " / ".join(err)[:200])
-    raise RuntimeError(" || ".join(errors))
+        return vimeo_download(url, dest_dir)
+    out = os.path.join(dest_dir, "src.%(ext)s")
+    r = subprocess.run(["yt-dlp", "--no-playlist", "--no-progress",
+                        "-f", "bv*[height<=720]/b[height<=720]/bv*/b", "-o", out, url],
+                       capture_output=True, text=True)
+    files = [f for f in os.listdir(dest_dir) if f.startswith("src.") and not f.endswith(".part")]
+    if r.returncode == 0 and files:
+        return os.path.join(dest_dir, files[0])
+    if "not a bot" in (r.stderr or ""):
+        raise RuntimeError("YouTube blocks downloads from GitHub's servers; attach the film file instead")
+    err = [l for l in (r.stderr or "").splitlines() if "ERROR" in l] or (r.stderr or "").splitlines()[-2:]
+    raise RuntimeError(" / ".join(err)[:300])
 
 
 def auto_start(path):
