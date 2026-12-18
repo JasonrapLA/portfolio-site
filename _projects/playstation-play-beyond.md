@@ -13,5 +13,4 @@ gallery:
   - "/images/playstation/arch.jpg"
   - "/images/playstation/e3.jpg"
   - "/images/playstation/staples.jpg"
-row_color: "#0070D1"
 ---

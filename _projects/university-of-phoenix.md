@@ -16,5 +16,4 @@ disciplines: "Film"
 result: "Sarah Silverman on Twitter: \"An Oscar to whoever makes those University of Phoenix commercials.\""
 gallery:
   - "/images/uop/silverman-tweet.jpg"
-row_color: "#B5121B"
 ---

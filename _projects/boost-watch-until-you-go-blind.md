@@ -11,6 +11,4 @@ videos:
   - title: "Film"
     url: "https://vimeo.com/125506831"
 disciplines: "Film, media"
-row_color: "#F7941D"
-row_ink: "#111110"
 ---

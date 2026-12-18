@@ -15,5 +15,4 @@ videos:
   - title: "Film"
     url: "https://www.youtube.com/watch?v=wSaEvCvzvDg"
 disciplines: "Film"
-row_color: "#1B2A4A"
 ---

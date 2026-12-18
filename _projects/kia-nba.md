@@ -28,5 +28,4 @@ stats:
     label: "Articles in two days"
 gallery:
   - "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/63c77f31-03f2-4321-8136-268d4d6bf2c8/Screen%2BShot%2B2014-10-01%2Bat%2B1.52.05%2BPM.png"
-row_color: "#05141F"
 ---

@@ -23,5 +23,4 @@ press:
     url: "https://adage.com/creativity/work/cox-communications-seize-day/2194856"
   - name: "The Drum"
     url: "https://www.thedrum.com/creative-works/project/180la-cox-communications-grandstories"
-row_color: "#0077C8"
 ---

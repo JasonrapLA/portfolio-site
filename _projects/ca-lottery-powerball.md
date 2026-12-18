@@ -18,5 +18,4 @@ gallery:
   - "/images/ca-lottery/powerball-02.jpg"
   - "/images/ca-lottery/powerball-03.jpg"
   - "/images/ca-lottery/powerball-04.jpg"
-row_color: "#D7261E"
 ---
