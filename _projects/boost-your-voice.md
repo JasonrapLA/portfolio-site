@@ -10,6 +10,9 @@ summary: "Fewer polling places meant hours-long lines for lower-income and minor
 hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/85aba49e-5da5-48c5-8809-d2a76976cf77/BYV.jpg"
 hero_color: "#F2E000"
 video: ""
+videos:
+  - title: "Case study"
+    url: "https://vimeo.com/206126690"
 role: "Creative Director / Writer"
 partner: "Mike Bokman"
 disciplines: "Experiential, retail, film, social"
