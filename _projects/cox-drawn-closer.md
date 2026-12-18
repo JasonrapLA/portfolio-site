@@ -37,4 +37,6 @@ press:
     url: "https://musebycl.io/film-tv/how-oscar-winner-turned-middle-school-play-animated-short-during-covid"
   - name: "Variety"
     url: "https://variety.com/2021/film/news/drawn-closer-animated-short-film-nexus-studios-1234942926/"
+loop: "/loops/cox-drawn-closer.mp4"
+loop_start: "0:19"
 ---
