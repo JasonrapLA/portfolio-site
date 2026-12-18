@@ -275,3 +275,5 @@ a.row:hover svg { transform: translate(2px, -2px); }
 
 /* ---------- Hairline between the intro and the work ---------- */
 .hairline { margin: 0; border: 0; border-top: 1px solid var(--line); }
+.hero { padding-bottom: 96px; }
+.hairline-wrap + .section { padding-top: 96px; }
