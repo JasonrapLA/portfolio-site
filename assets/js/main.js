@@ -126,3 +126,50 @@
     });
   });
 })();
+
+// More work: a preview image follows the cursor over each row (desktop only).
+(function () {
+  var rows = document.querySelector('.rows');
+  if (!rows || !window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var links = rows.querySelectorAll('a.row[data-preview]');
+  if (!links.length) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box = document.createElement('div'); box.className = 'row-preview'; box.setAttribute('aria-hidden', 'true');
+  var img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; box.appendChild(img);
+  img.addEventListener('load', function () { box.classList.add('ready'); });
+  img.addEventListener('error', function () { box.classList.remove('ready'); });
+  document.body.appendChild(box);
+  var W = 340, H = 212, GAP = 28;
+  var x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0, warmed = false;
+  function target(cx, cy) {
+    var left = cx + GAP;
+    if (left + W > window.innerWidth - 16) left = cx - GAP - W;
+    tx = left; ty = Math.max(16, Math.min(window.innerHeight - H - 16, cy - H / 2));
+  }
+  function tick() {
+    var k = still ? 1 : 0.2;
+    var dx = tx - x; x += dx * k; y += (ty - y) * k;
+    var tilt = still ? 0 : Math.max(-6, Math.min(6, dx * 0.04));
+    box.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
+    if (on || Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4) raf = requestAnimationFrame(tick); else raf = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  function warm() {
+    if (warmed) return; warmed = true;
+    links.forEach(function (a) { var i = new Image(); i.src = a.dataset.preview; });
+  }
+  rows.addEventListener('mouseenter', warm);
+  rows.addEventListener('mousemove', function (e) { target(e.clientX, e.clientY); kick(); });
+  links.forEach(function (a) {
+    a.addEventListener('mouseenter', function (e) {
+      if (img.getAttribute('src') !== a.dataset.preview) { box.classList.remove('ready'); img.src = a.dataset.preview; }
+      target(e.clientX, e.clientY);
+      if (!on && !box.classList.contains('on')) { x = tx; y = ty; }
+      on = true; box.classList.add('on'); kick();
+    });
+    a.addEventListener('mouseleave', function () { on = false; box.classList.remove('on'); });
+    // Let the preview morph into the project page when clicked.
+    a.addEventListener('click', function () { if (on && a.dataset.vt) box.style.viewTransitionName = 'p-' + a.dataset.vt; });
+  });
+  window.addEventListener('pageshow', function () { box.style.viewTransitionName = ''; on = false; box.classList.remove('on'); });
+})();

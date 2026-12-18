@@ -29,7 +29,7 @@
   <div class="tiles">
     {% for p in featured %}
     <a class="tile" href="{{ p.url | relative_url }}">
-      {% include media.html src=p.hero alt=p.title color=p.hero_color label=p.title loop=p.loop %}
+      {% include media.html src=p.hero alt=p.title color=p.hero_color label=p.title loop=p.loop vt=p.slug %}
       <div class="tile-meta mono small"><span class="muted upper">{{ p.client }}</span>{% if p.award_line and p.award_line != "" %}<span class="accent">{{ p.award_line }}</span>{% endif %}</div>
       <h3 class="tile-title">{{ p.title }}</h3>
       {% if p.summary and p.summary != "" %}<p class="tile-text muted">{{ p.summary }}</p>{% endif %}
@@ -48,7 +48,8 @@
       {% if p.videos and p.videos.size > 0 %}{% assign has_page = true %}{% endif %}
       {% if p.video and p.video != "" %}{% assign has_page = true %}{% endif %}
       {% if has_page %}
-      <a class="row" href="{{ p.url | relative_url }}" style="{% if p.row_color and p.row_color != "" %}--row:{{ p.row_color }};{% endif %}{% if p.row_ink and p.row_ink != "" %}--row-ink:{{ p.row_ink }};{% endif %}"><span class="muted">{{ p.client }}</span><span class="row-title">{{ p.title }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+      {%- assign pv = '' -%}{%- if p.hero and p.hero != '' -%}{%- assign h4 = p.hero | slice: 0, 4 -%}{%- if h4 == 'http' -%}{%- assign pv = p.hero -%}{%- else -%}{%- assign pv = p.hero | relative_url -%}{%- endif -%}{%- endif %}
+      <a class="row" href="{{ p.url | relative_url }}"{% if pv != '' %} data-preview="{{ pv }}"{% endif %} data-vt="{{ p.slug }}" style="{% if p.row_color and p.row_color != "" %}--row:{{ p.row_color }};{% endif %}{% if p.row_ink and p.row_ink != "" %}--row-ink:{{ p.row_ink }};{% endif %}"><span class="muted">{{ p.client }}</span><span class="row-title">{{ p.title }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
       {% else %}
       <div class="row"><span class="muted">{{ p.client }}</span><span class="row-title">{{ p.title }}</span><span></span></div>
       {% endif %}

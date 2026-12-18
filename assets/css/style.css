@@ -258,3 +258,22 @@ a.row:hover .muted, a.row:focus-visible .muted { color: inherit; opacity: .75; }
 a.row svg { transition: transform .3s ease; }
 a.row:hover svg { transform: translate(2px, -2px); }
 @media (prefers-reduced-motion: reduce) { a.row, a.row::before, a.row svg { transition: none; } }
+
+/* ---------- Page transitions (tile image morphs into the project page) ---------- */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+::view-transition-old(root) { animation: .3s ease both vt-fade-out; }
+::view-transition-new(root) { animation: .45s ease .12s both vt-rise-in; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-rise-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* ---------- More work: image preview that follows the cursor ---------- */
+.row-preview { position: fixed; left: 0; top: 0; z-index: 40; width: 340px; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; pointer-events: none; background: var(--panel); box-shadow: 0 24px 60px -20px rgba(17,17,16,.45); opacity: 0; scale: .85; transition: opacity .2s ease, scale .3s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.row-preview.on { opacity: 1; scale: 1; }
+.row-preview img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .15s ease; }
+.row-preview.ready img { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .row-preview { display: none; } }

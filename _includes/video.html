@@ -1,5 +1,5 @@
 {%- comment -%}
-  Embeds a YouTube or Vimeo link. Params: url, title, caption (optional)
+  Embeds a YouTube or Vimeo link. Params: url, title, caption (optional), vt (optional view-transition-name), poster (optional image shown while the player loads)
 {%- endcomment -%}
 {%- assign u = include.url | strip -%}
 {%- assign embed = '' -%}
@@ -16,9 +16,16 @@
   {%- assign vid = u | split: 'v=' | last | split: '&' | first -%}
   {%- assign embed = 'https://www.youtube-nocookie.com/embed/' | append: vid -%}
 {%- endif -%}
+{%- assign vstyle = '' -%}
+{%- if include.vt and include.vt != '' -%}{%- assign vstyle = 'view-transition-name: p-' | append: include.vt | append: ';' -%}{%- endif -%}
+{%- if include.poster and include.poster != '' -%}
+  {%- assign pf = include.poster | slice: 0, 4 -%}
+  {%- if pf == 'http' -%}{%- assign purl = include.poster -%}{%- else -%}{%- assign purl = include.poster | relative_url -%}{%- endif -%}
+  {%- assign vstyle = vstyle | append: ' background: #111 url(' | append: purl | append: ') center / cover no-repeat;' -%}
+{%- endif -%}
 {%- if embed != '' -%}
 <figure class="film">
-  <div class="media media-video"><iframe src="{{ embed }}" title="{{ include.title | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="media media-video"{% if vstyle != '' %} style="{{ vstyle }}"{% endif %}><iframe src="{{ embed }}" title="{{ include.title | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
   {%- if include.caption and include.caption != "" %}<figcaption class="mono upper small muted">{{ include.caption }}</figcaption>{% endif %}
 </figure>
 {%- endif -%}
