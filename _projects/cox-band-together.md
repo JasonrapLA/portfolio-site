@@ -7,9 +7,14 @@ featured: false
 order: 7
 award_line: ""
 summary: "Putnam City North and West are eight miles and worlds apart. For their rivalry game, we brought both marching bands together for a joint halftime show."
-hero: ""
+hero: "https://i.ytimg.com/vi/pnc-M4kTu_w/maxresdefault.jpg"
 hero_color: "#5A2E1E"
 video: ""
+videos:
+  - title: "Film"
+    url: "https://www.youtube.com/watch?v=pnc-M4kTu_w"
+  - title: "Case study"
+    url: "https://www.youtube.com/watch?v=rU2eRG8369o"
 role: "Group Creative Director"
 partner: "Mike Bokman"
 disciplines: "Experiential, film"
