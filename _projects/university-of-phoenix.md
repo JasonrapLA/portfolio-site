@@ -14,7 +14,7 @@ videos:
   - title: "Find Your Wings"
     url: "https://vimeo.com/334546204"
 disciplines: "Film"
-result: "Sarah Silverman, unprompted, on Twitter: \"An Oscar to whoever makes those University of Phoenix commercials.\""
+result: "Sarah Silverman on Twitter: \"An Oscar to whoever makes those University of Phoenix commercials.\""
 gallery:
   - "/images/uop/silverman-tweet.jpg"
 ---
