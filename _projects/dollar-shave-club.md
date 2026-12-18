@@ -19,4 +19,5 @@ gallery:
   - "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/a315ac70-8796-456b-9fc7-10ae69b06b9b/Screenshot%2B2016-05-20%2B10.55.58.png"
   - "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/724b17d3-a6e6-478c-a3d3-4a55ffcaecaa/Screenshot%2B2016-05-20%2B10.55.07.png"
   - "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/9d2d5817-17f5-49e1-a9a9-5721adcd9025/Screenshot%2B2016-05-20%2B10.55.42.png"
+row_color: "#1F2A44"
 ---

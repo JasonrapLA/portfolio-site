@@ -17,4 +17,5 @@ videos:
 disciplines: "Film"
 problem: "On a family plan, the kids use up all the data on the first of the month."
 idea: "Virgin Mobile lets the head of the plan set how much data each person gets every month. Once the family knows who controls the data, behavior changes."
+row_color: "#E10A0A"
 ---

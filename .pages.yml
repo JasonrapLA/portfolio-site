@@ -38,6 +38,8 @@ content:
       - { name: loop_video, label: Tile loop film number, type: number, description: "Which film to take the loop from (1 = the first). Defaults to 1." }
       - { name: loop, label: Tile loop file (made automatically), type: file, description: "Filled in automatically from the film. Only upload your own if you want to override it." }
       - { name: hero_color, label: Placeholder color, type: string, description: "Hex color shown when there is no hero image, e.g. #1E3A5F." }
+      - { name: row_color, label: More work rollover color, type: string, description: "Hex color the row fills with on hover in More work, e.g. #0077C8. Leave empty for the site blue." }
+      - { name: row_ink, label: More work rollover text color, type: string, description: "Text color on hover. Leave empty for white; use #111110 on light colors like yellow or orange." }
       - name: videos
         label: Films
         type: object

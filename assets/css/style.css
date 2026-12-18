@@ -132,7 +132,6 @@ button { font: inherit; cursor: pointer; }
 /* ---------- More work rows ---------- */
 .rows { border-top: 1px solid var(--line); }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 16px; gap: 16px; align-items: center; min-height: 64px; border-bottom: 1px solid var(--line); font-size: 18px; transition: padding .2s ease; }
-a.row:hover { padding-left: 8px; opacity: 1; }
 .row-title { font-weight: 500; }
 
 /* ---------- About ---------- */
@@ -249,3 +248,13 @@ a.row:hover { padding-left: 8px; opacity: 1; }
 .media-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .media.is-playing .media-loop { opacity: 1; }
 .tile:hover .media.has-loop img { transform: none; }
+
+/* ---------- More work: rollover color ---------- */
+a.row { position: relative; isolation: isolate; padding-left: 0; padding-right: 0; transition: color .3s ease, padding .3s ease; }
+a.row::before { content: ""; position: absolute; inset: -1px 0 0 0; z-index: -1; background: var(--row, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .38s cubic-bezier(.65,0,.35,1); }
+a.row:hover, a.row:focus-visible { opacity: 1; color: var(--row-ink, #fff); padding-left: 20px; padding-right: 20px; }
+a.row:hover::before, a.row:focus-visible::before { transform: scaleX(1); }
+a.row:hover .muted, a.row:focus-visible .muted { color: inherit; opacity: .75; }
+a.row svg { transition: transform .3s ease; }
+a.row:hover svg { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { a.row, a.row::before, a.row svg { transition: none; } }

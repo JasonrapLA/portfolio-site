@@ -23,4 +23,5 @@ result: ""
 stats: []
 gallery: []
 press: []
+row_color: "#0077C8"
 ---

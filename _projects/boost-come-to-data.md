@@ -13,4 +13,6 @@ videos:
   - title: "Urinal"
     url: "https://vimeo.com/126171642"
 disciplines: "Film, social"
+row_color: "#F7941D"
+row_ink: "#111110"
 ---

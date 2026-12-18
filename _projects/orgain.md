@@ -17,4 +17,5 @@ videos:
 disciplines: "Film"
 problem: "The nutrition category is full of brands selling aspirational, unattainable ideals of what health should look like."
 idea: "Sell the feeling instead of the look: clean nutrition helps you feel better, and feeling better leads to better outcomes and that do-anything feeling."
+row_color: "#2E7D4F"
 ---
