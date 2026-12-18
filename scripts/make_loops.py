@@ -62,9 +62,12 @@ def duration(path):
 
 def download(url, dest_dir):
     out = os.path.join(dest_dir, "src.%(ext)s")
-    run(["yt-dlp", "--no-playlist", "--quiet", "--no-warnings",
-         "-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]/b[height<=720]/b",
-         "-o", out, url])
+    r = subprocess.run(["yt-dlp", "--no-playlist", "--no-progress",
+                        "-f", "bv*[height<=720]/b[height<=720]/bv*/b",
+                        "-o", out, url], capture_output=True, text=True)
+    if r.returncode != 0:
+        err = [l for l in (r.stderr or "").splitlines() if "ERROR" in l] or (r.stderr or "").splitlines()[-3:]
+        raise RuntimeError(" / ".join(err)[:400])
     files = [f for f in os.listdir(dest_dir) if f.startswith("src.")]
     if not files:
         raise RuntimeError("download produced no file")
