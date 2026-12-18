@@ -29,4 +29,5 @@ gallery:
   - "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/810fec43-6ecd-416d-8a73-5f7ff74fc4ba/Screen%2BShot%2B2017-07-12%2Bat%2B10.40.34%2BAM.png"
   - "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/aa2fc4f6-2588-47db-bc49-416610fddfbd/Screen%2BShot%2B2017-05-02%2Bat%2B10.25.26%2BAM.png"
 press: []
+loop: "/loops/boost-your-voice.mp4"
 ---
