@@ -62,16 +62,25 @@ def duration(path):
 
 def download(url, dest_dir):
     out = os.path.join(dest_dir, "src.%(ext)s")
-    r = subprocess.run(["yt-dlp", "--no-playlist", "--no-progress",
-                        "-f", "bv*[height<=720]/b[height<=720]/bv*/b",
-                        "-o", out, url], capture_output=True, text=True)
-    if r.returncode != 0:
-        err = [l for l in (r.stderr or "").splitlines() if "ERROR" in l] or (r.stderr or "").splitlines()[-3:]
-        raise RuntimeError(" / ".join(err)[:400])
-    files = [f for f in os.listdir(dest_dir) if f.startswith("src.")]
-    if not files:
-        raise RuntimeError("download produced no file")
-    return os.path.join(dest_dir, files[0])
+    if "vimeo.com" in url:
+        variants = [["--extractor-args", "vimeo:client=android"], ["--extractor-args", "vimeo:client=ios"],
+                    ["--extractor-args", "vimeo:client=macos"], []]
+    else:
+        variants = [["--extractor-args", "youtube:player_client=tv,web_safari"],
+                    ["--extractor-args", "youtube:player_client=ios,mweb"], []]
+    errors = []
+    for extra in variants:
+        for f in os.listdir(dest_dir):
+            os.remove(os.path.join(dest_dir, f))
+        r = subprocess.run(["yt-dlp", "--no-playlist", "--no-progress", *extra,
+                            "-f", "bv*[height<=720]/b[height<=720]/bv*/b",
+                            "-o", out, url], capture_output=True, text=True)
+        files = [f for f in os.listdir(dest_dir) if f.startswith("src.") and not f.endswith(".part")]
+        if r.returncode == 0 and files:
+            return os.path.join(dest_dir, files[0])
+        err = [l for l in (r.stderr or "").splitlines() if "ERROR" in l] or (r.stderr or "").splitlines()[-2:]
+        errors.append(" ".join(extra[1:] or ["default"]) + ": " + " / ".join(err)[:200])
+    raise RuntimeError(" || ".join(errors))
 
 
 def auto_start(path):
