@@ -7,7 +7,7 @@ featured: true
 order: 7
 award_line: ""
 summary: "Stay-at-home orders left seniors more isolated than ever. Cox paired its employees with older adults across the country for a daily phone call: encouragement, support and connection."
-hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/1606931623974-SSOCL3W4EMLYTKN3BEVJ/Screen+Shot+2020-12-02+at+9.51.38+AM.png"
+hero: "/images/one-call-a-day.jpg"
 hero_color: "#3B4A5A"
 video: ""
 videos:
