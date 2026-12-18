@@ -81,15 +81,15 @@ groups:
       - { level: "Bronze", category: "Branded Content" }
   - show: "Clio Sports"
     items:
-      - { level: "Gold", category: "Social Media — Use of Athlete/Talent/Influencer" }
-      - { level: "Gold", category: "Brand Entertainment — Film (Scripted)" }
-      - { level: "Gold", category: "Fan Engagement — Use of Athlete/Talent/Influencer" }
-      - { level: "Gold", category: "Fan Engagement — Film" }
-      - { level: "Gold", category: "Fan Engagement — Brand Entertainment/Content" }
-      - { level: "Gold", category: "Film — Commercial Brand (Long Form)" }
-      - { level: "Gold", category: "Film Craft — Copywriting" }
-      - { level: "Gold", category: "Film Craft — Cinematography" }
-      - { level: "Silver", category: "Film Craft — Music" }
+      - { level: "Gold", category: "Social Media — Use of Athlete/Talent/Influencer", project: "Backyard Legends" }
+      - { level: "Gold", category: "Brand Entertainment — Film (Scripted)", project: "Backyard Legends" }
+      - { level: "Gold", category: "Fan Engagement — Use of Athlete/Talent/Influencer", project: "Backyard Legends" }
+      - { level: "Gold", category: "Fan Engagement — Film", project: "Backyard Legends" }
+      - { level: "Gold", category: "Fan Engagement — Brand Entertainment/Content", project: "Backyard Legends" }
+      - { level: "Gold", category: "Film — Commercial Brand (Long Form)", project: "Backyard Legends" }
+      - { level: "Gold", category: "Film Craft — Copywriting", project: "Backyard Legends" }
+      - { level: "Gold", category: "Film Craft — Cinematography", project: "Backyard Legends" }
+      - { level: "Silver", category: "Film Craft — Music", project: "Backyard Legends" }
   - show: "Effie"
     items:
       - { level: "Gold" }

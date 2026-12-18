@@ -5,7 +5,7 @@ agency: "LOLA"
 year: ""
 featured: true
 order: 1
-award_line: "Emmy-nominated"
+award_line: "Emmy-nominated · 8× Clio Sports Gold"
 summary: "The World Cup film at the heart of what adidas called the most successful campaign in the brand’s history."
 hero: "https://i.ytimg.com/vi/mJJY53qhJe0/maxresdefault.jpg"
 hero_color: "#101820"
@@ -24,6 +24,8 @@ result: ""
 stats:
   - value: "Emmy"
     label: "Nominated"
+  - value: "8"
+    label: "Clio Sports Golds, plus a Silver"
 gallery: []
 press: []
 ---
