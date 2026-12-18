@@ -68,7 +68,7 @@ layout: default
 {% if p.gallery and p.gallery.size > 0 %}
 <section class="wrap gallery">
   {% for img in p.gallery %}
-    {% include media.html src=img alt=p.title ratio='photo' %}
+    {% include media.html src=img alt=p.title ratio='native' %}
   {% endfor %}
 </section>
 {% endif %}

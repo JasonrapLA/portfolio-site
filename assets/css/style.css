@@ -114,6 +114,7 @@ button { font: inherit; cursor: pointer; }
 .media-wide { aspect-ratio: 16 / 10; }
 .media-video { aspect-ratio: 16 / 9; }
 .media-photo { aspect-ratio: 4 / 3; }
+.media-native img { height: auto; }
 .media-portrait { aspect-ratio: 4 / 5; max-width: 360px; }
 .media-empty { background: var(--line); display: flex; align-items: flex-end; padding: 20px; color: rgba(255,255,255,.75); }
 .media-empty span { font-size: 12px; mix-blend-mode: difference; }
