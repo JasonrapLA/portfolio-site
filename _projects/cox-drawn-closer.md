@@ -7,7 +7,7 @@ featured: true
 order: 3
 award_line: "Ad Age Craft of the Year"
 summary: "A middle-school drama class lost its play to the pandemic. With Oscar winner Patrick Osborne, we turned it into an animated film they performed from home."
-hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/1696962999052-MJCLMG6ENUA7KTU43TC3/Screen%2BShot%2B2021-10-20%2Bat%2B1.23.09%2BPM.png"
+hero: "https://i.vimeocdn.com/video/1134052166-2ae76a21d531bc510a423b9dcd77aec074244ab52a3e40bc303f6d8ea5d2c57c-d_2400?region=us"
 hero_color: "#E9DCC8"
 video: ""
 videos:
