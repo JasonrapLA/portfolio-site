@@ -21,4 +21,6 @@ result: "Made with input from the Down Syndrome Guild of Greater Kansas City, so
 stats: []
 gallery: []
 press: []
+loop: "/loops/hallmark-dear-mom.mp4"
+loop_start: "0:07"
 ---
