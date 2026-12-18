@@ -10,7 +10,9 @@ summary: "Staying connected to loved ones keeps people from going back to prison
 hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/1696962578835-H3LUS38D0WUGM1ZXMISY/CANNESBOARD_VH.jpg"
 hero_color: "#2E3B33"
 video: ""
-videos: []
+videos:
+  - title: "Case study"
+    url: "https://vimeo.com/818525212"
 role: "Group Creative Director"
 partner: "Mike Bokman"
 disciplines: "Technology, program"
