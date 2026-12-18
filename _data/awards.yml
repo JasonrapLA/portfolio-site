@@ -23,12 +23,12 @@ groups:
       - { level: "Gold", category: "Entertainment" }
       - { level: "Gold", category: "Outdoor" }
       - { level: "Gold", category: "Digital Craft" }
-      - { level: "Gold", category: "Health & Wellness" }
+      - { level: "Gold", category: "Health & Wellness — Health & Wellness Tech", project: "Project Convey" }
       - { level: "Silver", category: "Digital Craft" }
       - { level: "Silver", category: "Direct" }
       - { level: "Silver", category: "Promo" }
       - { level: "Bronze", category: "Entertainment" }
-      - { level: "Bronze", category: "Creative Strategy" }
+      - { level: "Bronze", category: "Creative Strategy — Audience Insight", project: "Project Convey" }
   - show: "The One Show"
     items:
       - { level: "Gold", category: "Experiential" }
