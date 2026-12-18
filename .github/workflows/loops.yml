@@ -35,6 +35,12 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install --quiet yt-dlp numpy pyyaml
+      - name: Check Vimeo token
+        env:
+          VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
+        run: |
+          echo "Token length: ${#VIMEO_TOKEN} characters"
+          curl -s -H "Authorization: bearer $(echo -n "$VIMEO_TOKEN" | tr -d '[:space:]')" -H "Accept: application/vnd.vimeo.*+json;version=3.4" https://api.vimeo.com/oauth/verify | jq '{error, scope, user: .user.name, plan: .user.account}' || true
       - name: Make loops
         env:
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}

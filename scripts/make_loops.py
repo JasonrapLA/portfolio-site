@@ -62,7 +62,7 @@ def duration(path):
 
 def vimeo_download(url, dest_dir):
     """Official route: the Vimeo API returns file links for videos on the token owner's account."""
-    token = os.environ.get("VIMEO_TOKEN", "").strip()
+    token = "".join(os.environ.get("VIMEO_TOKEN", "").split())
     if not token:
         raise RuntimeError("Vimeo needs a VIMEO_TOKEN secret (see README)")
     vid = re.search(r"vimeo\.com/(?:video/)?(\d+)", url).group(1)
