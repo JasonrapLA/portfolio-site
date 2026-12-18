@@ -249,18 +249,3 @@ a.row:hover { padding-left: 8px; opacity: 1; }
 .media-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .media.is-playing .media-loop { opacity: 1; }
 .tile:hover .media.has-loop img { transform: none; }
-
-/* ---------- Selected work: one big project per row ---------- */
-#work.wrap { max-width: 1760px; }
-.tiles { grid-template-columns: 1fr; gap: 112px; }
-.tile { gap: 22px; }
-.tile .media { aspect-ratio: 16 / 8; }
-.tile-meta,
-.tile-title,
-.tile-text { max-width: 1100px; }
-.tile-title { font-size: clamp(32px, 3.6vw, 52px); }
-.tile-text { font-size: 19px; }
-@media (max-width: 640px) {
-  .tiles { gap: 64px; }
-  .tile .media { aspect-ratio: 16 / 10; }
-}
