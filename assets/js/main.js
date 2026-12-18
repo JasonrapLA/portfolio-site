@@ -1,3 +1,35 @@
+// Work tiles: play a silent loop on hover (desktop) or when scrolled into view (touch).
+(function () {
+  var boxes = document.querySelectorAll('.media.has-loop');
+  if (!boxes.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function play(box) {
+    var v = box.querySelector('video'); if (!v) return;
+    if (v.preload !== 'auto') { v.preload = 'auto'; }
+    var p = v.play(); box.classList.add('is-playing');
+    if (p && p.catch) p.catch(function () { box.classList.remove('is-playing'); });
+  }
+  function stop(box) {
+    var v = box.querySelector('video'); if (!v) return;
+    v.pause(); box.classList.remove('is-playing');
+  }
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover) {
+    boxes.forEach(function (box) {
+      var tile = box.closest('.tile') || box;
+      tile.addEventListener('mouseenter', function () { play(box); });
+      tile.addEventListener('mouseleave', function () { stop(box); });
+      tile.addEventListener('focus', function () { play(box); });
+      tile.addEventListener('blur', function () { stop(box); });
+    });
+  } else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.intersectionRatio >= 0.6) play(e.target); else stop(e.target); });
+    }, { threshold: [0, 0.6, 1] });
+    boxes.forEach(function (box) { io.observe(box); });
+  }
+})();
+
 // Chat with Jason (proxied through a Cloudflare Worker).
 (function () {
   var cfg = window.CHAT_CONFIG;

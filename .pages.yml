@@ -34,6 +34,7 @@ content:
         type: text
         description: "One or two sentences. Projects without a summary show as a plain, unlinked line in More work."
       - { name: hero, label: Hero image, type: image }
+      - { name: loop, label: Tile loop (short silent MP4), type: file, description: "3–6 second clip, no sound, under ~3 MB. Plays on hover, or as you scroll on phones." }
       - { name: hero_color, label: Placeholder color, type: string, description: "Hex color shown when there is no hero image, e.g. #1E3A5F." }
       - name: videos
         label: Films

@@ -29,7 +29,7 @@
   <div class="tiles">
     {% for p in featured %}
     <a class="tile" href="{{ p.url | relative_url }}">
-      {% include media.html src=p.hero alt=p.title color=p.hero_color label=p.title %}
+      {% include media.html src=p.hero alt=p.title color=p.hero_color label=p.title loop=p.loop %}
       <div class="tile-meta mono small"><span class="muted upper">{{ p.client }}</span>{% if p.award_line and p.award_line != "" %}<span class="accent">{{ p.award_line }}</span>{% endif %}</div>
       <h3 class="tile-title">{{ p.title }}</h3>
       {% if p.summary and p.summary != "" %}<p class="tile-text muted">{{ p.summary }}</p>{% endif %}

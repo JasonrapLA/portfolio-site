@@ -243,3 +243,9 @@ a.row:hover { padding-left: 8px; opacity: 1; }
   .tile-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
   .tile-meta .accent { text-align: left; }
 }
+
+/* ---------- Tile loops ---------- */
+.media.has-loop { position: relative; }
+.media-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.media.is-playing .media-loop { opacity: 1; }
+.tile:hover .media.has-loop img { transform: none; }

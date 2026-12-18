@@ -1,12 +1,18 @@
 {%- comment -%}
   Renders an image, or a tinted placeholder when no image is set.
-  Params: src, alt, color, label, ratio (CSS class suffix: wide | photo | portrait)
+  Params: src, alt, color, label, ratio (wide | photo | portrait | video | native),
+          loop (optional muted video clip that plays over the image)
 {%- endcomment -%}
 {%- assign ratio = include.ratio | default: 'wide' -%}
+{%- assign loopurl = '' -%}
+{%- if include.loop and include.loop != '' -%}
+  {%- assign lf = include.loop | slice: 0, 4 -%}
+  {%- if lf == 'http' -%}{%- assign loopurl = include.loop -%}{%- else -%}{%- assign loopurl = include.loop | relative_url -%}{%- endif -%}
+{%- endif -%}
 {%- if include.src and include.src != '' -%}
   {%- assign first = include.src | slice: 0, 4 -%}
   {%- if first == 'http' -%}{%- assign url = include.src -%}{%- else -%}{%- assign url = include.src | relative_url -%}{%- endif -%}
-  <div class="media media-{{ ratio }}"><img src="{{ url }}" alt="{{ include.alt | escape }}" loading="lazy"></div>
+  <div class="media media-{{ ratio }}{% if loopurl != '' %} has-loop{% endif %}"><img src="{{ url }}" alt="{{ include.alt | escape }}" loading="lazy">{% if loopurl != '' %}<video class="media-loop" src="{{ loopurl }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>{% endif %}</div>
 {%- else -%}
-  <div class="media media-{{ ratio }} media-empty"{% if include.color %} style="background: {{ include.color }}"{% endif %} role="img" aria-label="{{ include.alt | escape }}"><span class="mono">{{ include.label | default: 'Image coming soon' }}</span></div>
+  <div class="media media-{{ ratio }} media-empty{% if loopurl != '' %} has-loop{% endif %}"{% if include.color %} style="background: {{ include.color }}"{% endif %} role="img" aria-label="{{ include.alt | escape }}"><span class="mono">{{ include.label | default: 'Image coming soon' }}</span>{% if loopurl != '' %}<video class="media-loop" src="{{ loopurl }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>{% endif %}</div>
 {%- endif -%}
