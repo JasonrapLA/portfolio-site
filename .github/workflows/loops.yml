@@ -1,9 +1,8 @@
 name: Make tile loops
 
 on:
-  push:
-    branches: [main]
-    paths: ["_projects/**"]
+  # Manual only for now: on the free Vimeo plan the API gives no file access,
+  # and YouTube blocks GitHub's servers. Loops are cut from attached files instead.
   workflow_dispatch:
     inputs:
       force:
