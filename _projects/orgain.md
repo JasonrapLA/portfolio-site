@@ -1,17 +1,21 @@
 ---
-title: "Real Nutrition for Real Life"
+title: "That Orgain Feeling & Real Nutrition for Real Life"
 client: "Orgain"
-agency: ""
-year: "2025"
+agency: "180LA"
+year: ""
 featured: false
 order: 13
-summary: "Life rarely goes to plan. Orgain's Real Nutrition for Real Life celebrates the less-than-ideal moments, like negotiating with a picky eater, and the clean nutrition that keeps you going through them."
-hero: "https://i.ytimg.com/vi/LwZQVhpx2GE/maxresdefault.jpg"
+summary: "Orgain's first-ever national brand campaign, That Orgain Feeling, set to Nina Simone's \"Feeling Good\" and directed by The Malloy Brothers. Then Real Nutrition for Real Life, which celebrates the less-than-ideal moments and the clean nutrition that keeps you going through them."
+hero: "https://i.ytimg.com/vi/TsqHBTXpwlc/maxresdefault.jpg"
 hero_color: "#2F5D3A"
 videos:
-  - title: "Film 1"
+  - title: "That Orgain Feeling"
+    url: "https://www.youtube.com/watch?v=TsqHBTXpwlc"
+  - title: "Real Nutrition for Real Life, film 1"
     url: "https://www.youtube.com/watch?v=LwZQVhpx2GE"
-  - title: "Film 2"
+  - title: "Real Nutrition for Real Life, film 2"
     url: "https://www.youtube.com/watch?v=gIyger0OI2E"
 disciplines: "Film"
+problem: "The nutrition category is full of brands selling aspirational, unattainable ideals of what health should look like."
+idea: "Sell the feeling instead of the look: clean nutrition helps you feel better, and feeling better leads to better outcomes and that do-anything feeling."
 ---
