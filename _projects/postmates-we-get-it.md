@@ -7,7 +7,7 @@ featured: true
 order: 6
 award_line: "+10% app use"
 summary: "City-specific out-of-home that talked like locals. Brand awareness up 9%, app use up 10%."
-hero: "https://images.squarespace-cdn.com/content/v1/53598324e4b0e7052ea631e6/1696975558308-7M5TS9ZEPMX1K3DG0NMU/postmatesnyc_0007_Layer+8.jpg"
+hero: "/images/postmates/la-04.jpg"
 hero_color: "#111111"
 video: ""
 videos:
