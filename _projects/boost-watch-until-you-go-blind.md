@@ -4,7 +4,9 @@ client: "Boost Mobile"
 agency: "180LA"
 featured: false
 order: 17
-summary: ""
+summary: "To launch Boost's unlimited data plan, we ran the ad where unlimited data matters most: adult websites. According to Forbes, over 62% of online porn is viewed on mobile devices."
 hero: ""
-video: ""
+hero_color: "#F2E000"
+videos: []
+disciplines: "Film, media"
 ---
