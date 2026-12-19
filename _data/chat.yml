@@ -1,6 +1,6 @@
 enabled: true
 endpoint: "https://jason-chat-proxy.m6prt5zjkp.workers.dev"
-model: "claude-sonnet-4-20250514"
+model: "claude-sonnet-5-5"
 greeting: "Hey — I'm Jason. Ask me about my work, what I've been up to, or honestly anything. I grew up in Venice so I've got restaurant opinions too."
 suggestions:
   - "What's your best campaign?"
