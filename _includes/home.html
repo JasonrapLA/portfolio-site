@@ -13,7 +13,13 @@
   </div>
 </section>
 
-<div class="wrap hairline-wrap" aria-hidden="true"><hr class="hairline"></div>
+{%- if s.reel_video and s.reel_video != "" %}
+<div class="wrap reel-wrap">
+  <div class="reel"><video class="reel-video" src="{{ s.reel_video | relative_url }}"{% if s.reel_poster and s.reel_poster != "" %} poster="{{ s.reel_poster | relative_url }}"{% endif %} muted loop playsinline autoplay preload="auto" aria-label="A quick montage of the work"></video></div>
+</div>
+{%- else %}
+<div class="wrap reel-wrap" aria-hidden="true"><hr class="hairline"></div>
+{%- endif %}
 
 <section id="work" class="wrap section">
   <div class="section-head">

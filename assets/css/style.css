@@ -276,4 +276,8 @@ a.row:hover svg { transform: translate(2px, -2px); }
 /* ---------- Hairline between the intro and the work ---------- */
 .hairline { margin: 0; border: 0; border-top: 1px solid var(--line); }
 .hero { padding-bottom: 96px; }
-.hairline-wrap + .section { padding-top: 96px; }
+.reel-wrap + .section { padding-top: 96px; }
+
+/* ---------- Sizzle band between the intro and the work ---------- */
+.reel { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #111110; }
+.reel-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
