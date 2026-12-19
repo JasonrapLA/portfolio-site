@@ -140,6 +140,9 @@ content:
     format: yaml
     fields:
       - { name: enabled, label: Show chat button, type: boolean }
+      - { name: title, label: Chat title, type: string }
+      - { name: subtitle, label: Chat subtitle, type: string }
+      - { name: placeholder, label: Chat input placeholder, type: string }
       - { name: greeting, label: First message, type: text }
       - name: suggestions
         label: Suggested questions
