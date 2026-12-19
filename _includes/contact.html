@@ -1,7 +1,7 @@
 {% assign s = site.data.site %}
 <section id="contact" class="contact">
   <div class="wrap contact-inner">
-    <h2 class="contact-title">{{ s.contact_headline }}</h2>
+    <h2 class="contact-title">{{ s.contact_headline }}{% if s.contact_headline_accent and s.contact_headline_accent != "" %} <span class="accent">{{ s.contact_headline_accent }}</span>{% endif %}</h2>
     <div class="btn-row">
       {% if s.email and s.email != "" %}<a class="btn btn-invert" href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}
       {% if s.linkedin and s.linkedin != "" %}<a class="btn btn-ghost-invert" href="{{ s.linkedin }}">LinkedIn</a>{% endif %}

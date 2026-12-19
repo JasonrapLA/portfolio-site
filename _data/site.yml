@@ -57,7 +57,8 @@ awards_summary:
   - show: "Ad Age"
     detail: "Campaign of the Year; Craft of the Year for Drawn Closer"
 
-contact_headline: "Let’s make something people want to share."
+contact_headline: "Say"
+contact_headline_accent: "hello."
 email: "jasonrappaport@me.com"
 linkedin: ""
 resume: ""
