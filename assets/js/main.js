@@ -93,7 +93,7 @@
         body: JSON.stringify({ model: cfg.model, max_tokens: 1000, system: cfg.system, messages: history })
       });
       var data = await res.json();
-      var reply = (data && data.content && data.content[0] && data.content[0].text) || 'Sorry, something went sideways. Try again.';
+      var reply = ((data && data.content) || []).filter(function (b) { return b && b.type === 'text' && b.text; }).map(function (b) { return b.text; }).join('\n\n').trim() || 'Sorry, something went sideways. Try again.';
       t.remove();
       add('assistant', reply);
       history.push({ role: 'assistant', content: reply });
